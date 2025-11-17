@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recycling Management System</title>
+    <link rel="stylesheet" href="rs.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="encabezado-universidad">
+        <div class="contenedor-encabezado">
+            <img src="imagenes/logo.png" alt="Logo UTC" class="logo">
+            <div class="texto-encabezado">
+                <h1>UNIVERSIDAD TECNOLÓGICA</h1>
+                <h2>SISTEMA DE RECICLAJE UNIVERSITARIO</h2>
+            </div>
+        </div>
+    </header>
+    <!-- Login Section -->
+    <div id="login-section" class="section active">
+        <div class="login-container">
+            <div class="login-header">
+                <i class="fas fa-recycle"></i>
+                <h1>Recycling Management System</h1>
+                <p>Choose your role to continue</p>
+            </div>
+            
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="role">Role</label>
+                    <select id="role" name="role" required>
+                        <option value="">Select Role</option>
+                        <option value="student">Student</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="administrative">Administrative</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Login
+                </button>
+            </form>
+            
+            <div class="demo-accounts">
+                <h3>Demo Accounts</h3>
+                <div class="demo-grid">
+                    <div class="demo-card">
+                        <h4>Student</h4>
+                        <p>Username: student1</p>
+                        <p>Password: student123</p>
+                    </div>
+                    <div class="demo-card">
+                        <h4>Teacher</h4>
+                        <p>Username: teacher1</p>
+                        <p>Password: teacher123</p>
+                    </div>
+                    <div class="demo-card">
+                        <h4>Admin</h4>
+                        <p>Username: admin</p>
+                        <p>Password: admin123</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <div id="navigation" class="navigation hidden">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-recycle"></i>
+                <span>Recycling Management System</span>
+            </div>
+            <div class="nav-user">
+                <span id="user-info"></span>
+                <button id="logout-btn" class="btn-secondary">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Dashboard -->
+    <div id="student-dashboard" class="section">
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <h1><i class="fas fa-user-graduate"></i> Student Dashboard</h1>
+                <p>View your recycling contributions</p>
+            </div>
+            
+            <!-- Material Totals -->
+            <div class="material-cards">
+                <div class="material-card">
+                    <div class="material-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="material-info">
+                        <h3>Cardboard & Paper</h3>
+                        <div class="material-total" id="student-paper-total">0 kg</div>
+                    </div>
+                </div>
+                
+                <div class="material-card">
+                    <div class="material-icon">
+                        <i class="fas fa-bottle-water"></i>
+                    </div>
+                    <div class="material-info">
+                        <h3>Plastic</h3>
+                        <div class="material-total" id="student-plastic-total">0 kg</div>
+                    </div>
+                </div>
+                
+                <div class="material-card">
+                    <div class="material-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="material-info">
+                        <h3>Metals</h3>
+                        <div class="material-total" id="student-metals-total">0 kg</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Submission History -->
+            <div class="history-section">
+                <h2><i class="fas fa-history"></i> Submission History</h2>
+                <div class="table-container">
+                    <table id="student-submissions-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Cardboard & Paper (kg)</th>
+                                <th>Plastic (kg)</th>
+                                <th>Metals (kg)</th>
+                                <th>Recorded By</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Submissions will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Teacher Dashboard -->
+    <div id="teacher-dashboard" class="section">
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <h1><i class="fas fa-chalkboard-teacher"></i> Teacher Dashboard</h1>
+                <p>Manage student submissions and registrations</p>
+            </div>
+            
+            <!-- Teacher Actions -->
+            <div class="action-sections">
+                <!-- Register New Student -->
+                <div class="action-card">
+                    <h2><i class="fas fa-user-plus"></i> Register New Student</h2>
+                    <form id="register-student-form" class="form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="student-name">Student Name</label>
+                                <input type="text" id="student-name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="student-id">Student ID</label>
+                                <input type="text" id="student-id" name="studentId" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="student-grade">Grade/Class</label>
+                                <input type="text" id="student-grade" name="grade" required>
+                            </div>
+                            <div class="form-group">
+                                <button type="submit" class="btn-primary">Register Student</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Record Material Submission -->
+                <div class="action-card">
+                    <h2><i class="fas fa-plus-circle"></i> Record Material Submission</h2>
+                    <form id="record-submission-form" class="form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="submission-student">Select Student</label>
+                                <select id="submission-student" name="studentId" required>
+                                    <option value="">Choose Student</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="submission-date">Submission Date</label>
+                                <input type="date" id="submission-date" name="date" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cardboard-paper">Cardboard & Paper (kg)</label>
+                                <input type="number" id="cardboard-paper" name="cardboardPaper" min="0" step="0.1" value="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="plastic">Plastic (kg)</label>
+                                <input type="number" id="plastic" name="plastic" min="0" step="0.1" value="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="metals">Metals (kg)</label>
+                                <input type="number" id="metals" name="metals" min="0" step="0.1" value="0">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn-primary">Record Submission</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- My Submissions -->
+                <div class="action-card">
+                    <h2><i class="fas fa-list"></i> My Recorded Submissions</h2>
+                    <div class="filter-section">
+                        <label for="teacher-filter-date">Filter by Date:</label>
+                        <input type="date" id="teacher-filter-date">
+                        <button id="teacher-clear-filter" class="btn-secondary">Clear Filter</button>
+                    </div>
+                    <div class="table-container">
+                        <table id="teacher-submissions-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Student Name</th>
+                                    <th>Cardboard & Paper (kg)</th>
+                                    <th>Plastic (kg)</th>
+                                    <th>Metals (kg)</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Teacher submissions will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Administrative Dashboard -->
+    <div id="admin-dashboard" class="section">
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <h1><i class="fas fa-cogs"></i> Administrative Dashboard</h1>
+                <p>Full system oversight and management</p>
+            </div>
+            
+            <!-- Admin Actions -->
+            <div class="action-sections">
+                <!-- Register New Teacher -->
+                <div class="action-card">
+                    <h2><i class="fas fa-user-tie"></i> Register New Teacher</h2>
+                    <form id="register-teacher-form" class="form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="teacher-name">Teacher Name</label>
+                                <input type="text" id="teacher-name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="teacher-username">Username</label>
+                                <input type="text" id="teacher-username" name="username" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="teacher-password">Password</label>
+                                <input type="password" id="teacher-password" name="password" required>
+                            </div>
+                            <div class="form-group">
+                                <button type="submit" class="btn-primary">Register Teacher</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Register New Student -->
+                <div class="action-card">
+                    <h2><i class="fas fa-user-plus"></i> Register New Student</h2>
+                    <form id="admin-register-student-form" class="form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="admin-student-name">Student Name</label>
+                                <input type="text" id="admin-student-name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="admin-student-id">Student ID</label>
+                                <input type="text" id="admin-student-id" name="studentId" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="admin-student-grade">Grade/Class</label>
+                                <input type="text" id="admin-student-grade" name="grade" required>
+                            </div>
+                            <div class="form-group">
+                                <button type="submit" class="btn-primary">Register Student</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- System Statistics -->
+                <div class="action-card">
+                    <h2><i class="fas fa-chart-bar"></i> System Statistics</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Total Students</h3>
+                            <div class="stat-value" id="total-students">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Teachers</h3>
+                            <div class="stat-value" id="total-teachers">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Submissions</h3>
+                            <div class="stat-value" id="total-submissions">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Recycled</h3>
+                            <div class="stat-value" id="total-recycled">0 kg</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- All Submissions -->
+                <div class="action-card">
+                    <h2><i class="fas fa-list"></i> All Submissions</h2>
+                    <div class="filter-section">
+                        <label for="admin-filter-date">Filter by Date:</label>
+                        <input type="date" id="admin-filter-date">
+                        <label for="admin-filter-teacher">Filter by Teacher:</label>
+                        <select id="admin-filter-teacher">
+                            <option value="">All Teachers</option>
+                        </select>
+                        <button id="admin-clear-filter" class="btn-secondary">Clear Filters</button>
+                    </div>
+                    <div class="table-container">
+                        <table id="admin-submissions-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Student Name</th>
+                                    <th>Teacher</th>
+                                    <th>Cardboard & Paper (kg)</th>
+                                    <th>Plastic (kg)</th>
+                                    <th>Metals (kg)</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- All submissions will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Submission Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-edit"></i> Edit Submission</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="edit-submission-form" class="form">
+                <input type="hidden" id="edit-submission-id">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-date">Date</label>
+                        <input type="date" id="edit-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-cardboard-paper">Cardboard & Paper (kg)</label>
+                        <input type="number" id="edit-cardboard-paper" min="0" step="0.1" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-plastic">Plastic (kg)</label>
+                        <input type="number" id="edit-plastic" min="0" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-metals">Metals (kg)</label>
+                        <input type="number" id="edit-metals" min="0" step="0.1" required>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancel-edit">Cancel</button>
+                    <button type="submit" class="btn-primary">Update Submission</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="rs.js"></script>
+</body>
+</html>
